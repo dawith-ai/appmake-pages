@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>appmake — docu + palette 출시 보고</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-family: 'Pretendard', system-ui, sans-serif; background: linear-gradient(135deg, #F7F8FA 0%, #FFEFE6 50%, #FFE4F1 100%); color: #191F28; padding: 40px 20px; min-height: 100vh; line-height: 1.55; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 40px; }
+  h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 8px; }
+  .lede { color: #4E5968; font-size: 15px; margin: 0; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #FF6B35; color: white; font: 700 11px/1 ui-monospace, monospace; letter-spacing: 0.08em; margin-bottom: 16px; text-transform: uppercase; }
+
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+  .app-card { background: white; border-radius: 24px; padding: 28px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 16px; }
+  .app-card h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; margin: 0; }
+  .app-emoji { font-size: 48px; line-height: 1; }
+  .app-desc { color: #4E5968; font-size: 14px; line-height: 1.6; flex: 1; }
+  .app-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700; }
+  .btn.primary { background: #191F28; color: white; }
+  .btn.alt { background: #FF6B35; color: white; }
+  .btn.ghost { background: #F0F2F5; color: #191F28; }
+  .features { list-style: none; padding: 0; margin: 0; font-size: 12.5px; color: #4E5968; display: flex; flex-direction: column; gap: 4px; }
+  .features li::before { content: "✓ "; color: #1AC476; font-weight: 800; }
+
+  section { background: white; border-radius: 20px; padding: 24px 28px; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+  section h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #F0F2F5; vertical-align: top; }
+  th { font-weight: 700; color: #4E5968; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; }
+  td.ok { color: #15803D; font-family: ui-monospace, monospace; font-weight: 600; }
+  td.partial { color: #D97706; font-family: ui-monospace, monospace; font-weight: 600; }
+  td.todo { color: #B91C1C; font-family: ui-monospace, monospace; font-weight: 600; }
+
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .meta-card { padding: 16px; background: #F7F8FA; border-radius: 14px; }
+  .meta-num { font: 800 28px/1 'Pretendard'; color: #191F28; letter-spacing: -0.025em; }
+  .meta-lab { font: 600 11.5px/1 'Pretendard'; color: #8B95A1; margin-top: 6px; }
+  .meta-sub { font: 500 11px/1.4 'Pretendard'; color: #8B95A1; margin-top: 4px; }
+
+  footer { text-align: center; color: #8B95A1; font-size: 12.5px; padding: 32px 0 16px; }
+  footer a { color: #FF6B35; text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">2026-05-06 · 출시 트랙 80~85%</div>
+    <h1>appmake</h1>
+    <p class="lede">docu + palette 두 모바일 앱의 라이브 데모 + 출시 보고서</p>
+  </header>
+
+  <section>
+    <h2>요약 지표</h2>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="meta-num">2</div><div class="meta-lab">앱</div><div class="meta-sub">독립 GitHub 레포</div></div>
+      <div class="meta-card"><div class="meta-num">120+</div><div class="meta-lab">화면·컴포넌트</div><div class="meta-sub">React + Capacitor</div></div>
+      <div class="meta-card"><div class="meta-num">248</div><div class="meta-lab">아이콘 자산</div><div class="meta-sub">iOS 11 + Android 99 + PWA 14 ×2</div></div>
+      <div class="meta-card"><div class="meta-num">2</div><div class="meta-lab">Firebase 프로젝트</div><div class="meta-sub">dawith-docu, dawith-palette</div></div>
+      <div class="meta-card"><div class="meta-num">10</div><div class="meta-lab">한국 양식 PDF</div><div class="meta-sub">즉시 생성</div></div>
+      <div class="meta-card"><div class="meta-num">~430</div><div class="meta-lab">색이름 사전</div><div class="meta-sub">Lab 거리 매칭</div></div>
+    </div>
+  </section>
+
+  <div class="apps">
+    <div class="app-card">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="app-emoji">📁</div>
+        <div>
+          <h2>docu</h2>
+          <div style="font-size:12px;color:#8B95A1;font-family:ui-monospace,monospace;">com.dawith.docu</div>
+        </div>
+      </div>
+      <div class="app-desc">한국 직장인 가방 속 한컴오피스. HWP·PDF·DOCX·XLSX를 폰에서 열고 서명, 양식 즉시 PDF, 변환까지.</div>
+      <ul class="features">
+        <li>PDF·HWP·HWPX·DOCX 뷰어 + 변환</li>
+        <li>한국 사무·복지 양식 10종 즉시 PDF 생성</li>
+        <li>서명 캔버스 그리기·저장</li>
+        <li>다크모드 · 한국어 100%</li>
+      </ul>
+      <div class="app-btns">
+        <a class="btn primary" href="docu/">▶ 라이브 앱 열기</a>
+        <a class="btn ghost" href="docu/privacy.md">개인정보</a>
+        <a class="btn ghost" href="docu/terms.md">이용약관</a>
+        <a class="btn ghost" href="https://github.com/myjun090-spec/docu" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="app-card">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="app-emoji">🎨</div>
+        <div>
+          <h2>palette</h2>
+          <div style="font-size:12px;color:#8B95A1;font-family:ui-monospace,monospace;">com.dawith.palette</div>
+        </div>
+      </div>
+      <div class="app-desc">카메라를 대면 오늘의 팬톤. 5색 팔레트 자동 추출 + 일·주·월·년 리캡 + 컬러 배틀 게임.</div>
+      <ul class="features">
+        <li>사진 → 5색 추출 (~430 색이름 매칭)</li>
+        <li>라이브 카메라 + 셔터 캡쳐</li>
+        <li>컬러 배틀 게임 (단지 vs 사용자, 정확도 %)</li>
+        <li>일·주·월·년 컬러 리캡</li>
+      </ul>
+      <div class="app-btns">
+        <a class="btn alt" href="palette/">▶ 라이브 앱 열기</a>
+        <a class="btn ghost" href="palette/privacy.md">개인정보</a>
+        <a class="btn ghost" href="palette/terms.md">이용약관</a>
+        <a class="btn ghost" href="https://github.com/myjun090-spec/palette" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>출시 트랙 체크리스트</h2>
+    <table>
+      <thead><tr><th>항목</th><th>docu</th><th>palette</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td>핵심 기능 동작</td><td class="ok">✓ 5종</td><td class="ok">✓ 7종</td><td>real implementation</td></tr>
+        <tr><td>iOS·Android 네이티브 프로젝트</td><td class="ok">✓</td><td class="ok">✓</td><td>SwiftPM + Gradle</td></tr>
+        <tr><td>아이콘·스플래시 (iOS+Android+PWA)</td><td class="ok">✓ 124종</td><td class="ok">✓ 124종</td><td>SVG → 자동 생성</td></tr>
+        <tr><td>법적 페이지 (개인정보·약관)</td><td class="ok">✓</td><td class="ok">✓</td><td>PIPA 준수</td></tr>
+        <tr><td>App Store 메타 (한·영)</td><td class="ok">✓</td><td class="ok">✓</td><td>키워드·설명·가이드</td></tr>
+        <tr><td>Firebase 프로젝트 + Firestore</td><td class="ok">✓ dawith-docu</td><td class="ok">✓ dawith-palette</td><td>rules 배포 완료</td></tr>
+        <tr><td>Firebase Anonymous Auth</td><td class="partial">⏳ 콘솔 1클릭</td><td class="partial">⏳ 콘솔 1클릭</td><td>Console → Auth → Get started</td></tr>
+        <tr><td>다크모드 · 서명 캔버스</td><td class="ok">✓</td><td class="-">N/A</td><td>실 동작</td></tr>
+        <tr><td>컬러 배틀 게임</td><td class="-">N/A</td><td class="ok">✓</td><td>실 동작 (Lab 거리)</td></tr>
+        <tr><td>Pro 결제 (RevenueCat)</td><td class="todo">✗</td><td class="todo">✗</td><td>Phase 2</td></tr>
+        <tr><td>Apple/Google 로그인</td><td class="todo">✗</td><td class="todo">✗</td><td>Phase 2 (지금은 익명만)</td></tr>
+        <tr><td>인스타·푸시 deep link</td><td class="-">N/A</td><td class="todo">✗</td><td>Phase 2 (Web Share만)</td></tr>
+        <tr><td>Apple Developer / Google Play 계정</td><td class="todo" colspan="2">⏳ 사용자 가입 필요</td><td>$99 + $25</td></tr>
+        <tr><td>실기 빌드 + 심사 제출</td><td class="todo" colspan="2">⏳ Xcode + Android Studio</td><td>1~7일 심사</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>완성도 80~85% — 솔직한 진단</h2>
+    <p style="font-size:13.5px;color:#4E5968;line-height:1.7;">
+      <b>"심사 통과 가능한 v1.0"은 가능</b>한 상태. 핵심 기능 (뷰어·변환·양식 PDF 생성·색 추출·저장·리캡·배틀·서명·다크모드)이 진짜로 동작.<br/><br/>
+      <b>출시 직전이라고 하기엔 부족한 부분</b>: Pro 결제 통합, 소셜 로그인, 형광펜·텍스트의 PDF 영구 저장, 인스타 deep link, Crashlytics·Analytics 등 — Phase 2 작업.<br/><br/>
+      <b>Apple/Google 계정 가입과 실기 빌드는 사용자 직접 작업 필요</b> — 코드는 준비됐고, Xcode/Android Studio에서 ⌘R 한 번이면 빌드 됩니다.
+    </p>
+  </section>
+
+  <footer>
+    <p>
+      Made with <a href="https://capacitorjs.com" target="_blank">Capacitor</a> · React 19 · Vite · Firebase ·
+      <a href="https://github.com/myjun090-spec/appmake-pages" target="_blank">View source</a>
+    </p>
+    <p>contact@dawith.com (예시 — 실제 이메일로 교체 필요)</p>
+  </footer>
+</div>
+</body>
+</html>
